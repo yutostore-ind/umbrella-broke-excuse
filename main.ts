@@ -22,6 +22,9 @@ if (line.length < 1 || line.length > MAX_ENTRY_CHARS) {
 if (line.trim() !== line || line.includes("\n") || line.includes("  ")) {
   throw new Error("entry must be a single clean line, unpadded");
 }
+if (/^[-*#>]/.test(line)) {
+  throw new Error("entry must not start with a title or list marker");
+}
 const sentenceEnders = line.match(/[.!?]/g) ?? [];
 if (sentenceEnders.length !== 1 || !line.endsWith(".")) {
   throw new Error("entry must be exactly one sentence ending in a full stop");
